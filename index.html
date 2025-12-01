@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integradora Space Web | Tienda Integral</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #1e293b; 
+            --accent-color: #f59e0b;
+            --text-color: #f1f5f9; 
+            --bg-color: #0f172a; 
+            --card-bg: #1e293b;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #020617);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: -webkit-linear-gradient(45deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-color: #3b82f6;
+        }
+
+        /* --- SECCIONES --- */
+        section {
+            padding: 5rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 { font-size: 2.2rem; margin-bottom: 2.5rem; text-align: center; color: white; }
+        h3 { color: var(--primary-color); margin-bottom: 1rem; font-size: 1.4rem; }
+
+        /* --- VALORES --- */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .value-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .value-card:hover { transform: translateY(-5px); }
+
+        /* --- CATEGORÍAS --- */
+        .category-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            padding-bottom: 2rem;
+        }
+
+        .category-content { flex: 1; min-width: 300px; }
+        .category-content p { color: #cbd5e1; margin-bottom: 1.5rem; }
+        
+        .category-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+        }
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .category-section.reverse { flex-direction: row-reverse; }
+
+        ul { list-style-position: inside; color: #cbd5e1; }
+        ul li { margin-bottom: 0.5rem; }
+
+        /* --- TESTIMONIOS --- */
+        .testimonials-container { background-color: #162032; }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background-color: var(--bg-color);
+            padding: 2rem;
+            border-radius: 12px;
+            font-style: italic;
+            position: relative;
+        }
+        .testimonial-author {
+            display: block;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            font-style: normal;
+            color: var(--primary-color);
+            text-align: right;
+        }
+
+        /* --- PASOS --- */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .step-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.05);
+            line-height: 1;
+            margin-bottom: -1rem;
+        }
+
+        /* --- PRODUCTOS --- */
+        .product-showcase-section { background-color: #111b2b; }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-item {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .product-item:hover { transform: translateY(-8px); }
+
+        .product-image-container {
+            height: 220px;
+            overflow: hidden;
+            background-color: #334155;
+        }
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .product-item:hover .product-image-container img { transform: scale(1.1); }
+
+        .product-info { padding: 1.2rem; text-align: left; }
+        .product-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .product-title { font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 600; }
+        .product-price { color: var(--accent-color); font-weight: bold; font-size: 1.2rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #020617;
+            text-align: center;
+            padding: 5rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .footer-links a {
+            color: var(--primary-color);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            section { padding: 3rem 1rem; }
+            .category-section { gap: 2rem; }
+            .category-image { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-content">
+            <h1 class="hero-title">Integradora Space Web</h1>
+            <p class="hero-subtitle">Tu Tienda Integral de Natación, Muebles y Ropa. Productos de alta calidad para tu estilo de vida.</p>
+            <a href="#productos" class="btn">Ver Productos Destacados</a>
+        </div>
+    </header>
+
+    <section>
+        <h2>Experiencia Space Web</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>Calidad Total</h3>
+                <p style="color: #cbd5e1;">Calidad y funcionalidad en tres categorías esenciales.</p>
+            </div>
+            <div class="value-card">
+                <h3>Estilo Moderno</h3>
+                <p style="color: #cbd5e1;">Fusión perfecta de estética moderna con máxima utilidad.</p>
+            </div>
+            <div class="value-card">
+                <h3>Compra Segura</h3>
+                <p style="color: #cbd5e1;">Experiencia fluida con envíos rápidos a todo México.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-section">
+        <div class="category-content">
+            <h2>Natación Profesional</h2>
+            <p>Equipamiento de alto rendimiento. Trajes, gorros y accesorios diseñados para la velocidad y el confort.</p>
+            <ul>
+                <li>Resistencia al cloro y durabilidad.</li>
+                <li>Diseño hidrodinámico.</li>
+            </ul>
+        </div>
+        <div class="category-image">
+            <img src="https://images.pexels.com/photos/863988/pexels-photo-863988.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Natación" referrerpolicy="no-referrer">
+        </div>
+    </section>
+
+    <section class="category-section reverse">
+        <div class="category-content">
+            <h2>Muebles Modernos</h2>
+            <p>Diseño interior y exterior que transforma espacios. Minimalismo y confort para tu hogar.</p>
+            <ul>
+                <li>Maderas tratadas y textiles resistentes.</li>
+                <li>Diseños ergonómicos.</li>
+            </ul>
+        </div>
+        <div class="category-image">
+            <img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Muebles" referrerpolicy="no-referrer">
+        </div>
+    </section>
+
+    <section class="category-section">
+        <div class="category-content">
+            <h2>Moda y Deporte</h2>
+            <p>Ropa casual y deportiva que te acompaña en cada movimiento. Estilo urbano con tecnología textil.</p>
+            <ul>
+                <li>Telas transpirables.</li>
+                <li>Cortes modernos y ajuste perfecto.</li>
+            </ul>
+        </div>
+        <div class="category-image">
+            <img src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ropa" referrerpolicy="no-referrer">
+        </div>
+    </section>
+
+    <div class="testimonials-container">
+        <section>
+            <h2>Opiniones de Clientes</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Excelente calidad en los goggles, visión perfecta bajo el agua."</p>
+                    <span class="testimonial-author">- Ana G.</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>"La silla llegó rápido y es super cómoda para mi oficina."</p>
+                    <span class="testimonial-author">- Carlos M.</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>"La sudadera es mi favorita, muy suave y resistente."</p>
+                    <span class="testimonial-author">- Sofía L.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section>
+        <h2>Cómo Comprar</h2>
+        <div class="steps-grid">
+            <div><div class="step-number">01</div><h3>Explora</h3></div>
+            <div><div class="step-number">02</div><h3>Elige</h3></div>
+            <div><div class="step-number">03</div><h3>Paga</h3></div>
+            <div><div class="step-number">04</div><h3>Recibe</h3></div>
+        </div>
+    </section>
+
+    <div class="product-showcase-section" id="productos">
+        <section>
+            <h2>Nuestros Productos Destacados</h2>
+            <div class="product-grid">
+                
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=600&q=80" alt="Goggles" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Natación</span>
+                        <h4 class="product-title">Gafas Pro Vision</h4>
+                        <span class="product-price">$650 MXN</span>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=600&q=80" alt="Silla" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Muebles</span>
+                        <h4 class="product-title">Silla Eames Black</h4>
+                        <span class="product-price">$3,200 MXN</span>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" alt="Hoodie" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Ropa</span>
+                        <h4 class="product-title">Hoodie Urban Grey</h4>
+                        <span class="product-price">$1,100 MXN</span>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <img src="https://i5.walmartimages.com/asr/262b1c19-48e9-45e0-9c74-b0be7be11f70.4c892790a4ade36979da3969778e306b.jpeg" alt="Aletas" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Natación</span>
+                        <h4 class="product-title">Aletas de Entrenamiento</h4>
+                        <span class="product-price">$890 MXN</span>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Mesa" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Muebles</span>
+                        <h4 class="product-title">Mueble Large</h4>
+                        <span class="product-price">$4,500 MXN</span>
+                    </div>
+                </div>
+
+                <div class="product-item">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Tenis" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Calzado</span>
+                        <h4 class="product-title">Tenis Runner X</h4>
+                        <span class="product-price">$2,100 MXN</span>
+                    </div>
+                </div>
+
+                 <div class="product-item">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Mochila" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Accesorios</span>
+                        <h4 class="product-title">Mochila Black 30L</h4>
+                        <span class="product-price">$1,450 MXN</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer id="contacto">
+        <h2>Contáctanos</h2>
+        <div class="footer-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #64748b;">&copy; 2024 Integradora Space Web.</p>
+    </footer>
+
+</body>
+</html>
